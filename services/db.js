@@ -1,5 +1,6 @@
 const Sequelize = require('sequelize');
 
+
 //Nhat
 const connectionString = process.env.DATABASE_URL || 'postgres://postgres:REMOVED@localhost:5432/bank';
 //Hau
