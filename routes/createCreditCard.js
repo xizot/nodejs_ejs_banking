@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const requestCreditCard = require('../services/requestCreateCreditCard');
+const { sendRequest } = require('../services/userRequest');
 
 
 router.get('/', async (req, res) => {
@@ -12,10 +12,14 @@ router.get('/', async (req, res) => {
 
 
     const id = req.currentUser.id || null;
-    if (id) {
-        requestCreditCard.sendRequest(id);
+    if (!req.currentUser) return null;
+
+    const rs = await sendRequest(req.currentUser.id, 2);
+    if (rs) {
+        return res.render('alert/alert', { title: 'Payyed - Create Credit', msg: 'Đã gửi yêu cầu tạo tài khoản ngân hàng thành công. Nhân viên sẽ phản hồi lại sau <a href="/">Ấn vào đây để quay lại</a>' });
     }
-    return res.render('alert/alert', { title: 'Payyed - Create Credit', msg: 'Đã gửi yêu cầu tạo tài khoản. Nhân viên sẽ phản hồi lại sau <a href="/">Ấn vào đây để quay lại</a>' });
+
+    return res.render('alert/alert', { title: 'Payyed - Create Credit', msg: 'Đã xảy ra lỗi <a href="/">Ấn vào đây để quay lại</a>' });
 })
 
 
